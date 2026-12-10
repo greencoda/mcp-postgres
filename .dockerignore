@@ -1,0 +1,14 @@
+# Keep credentials and local configs out of the build context
+configs/*.yaml
+!configs/*.tpl.yaml
+*.pem
+*.key
+.env*
+
+# Rebuilt inside the builder stage
+vendor/
+.git/
+.idea/
+.vscode/
+.claude/
+coverage.out

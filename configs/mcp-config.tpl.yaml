@@ -1,0 +1,68 @@
+# Local development config. Copy to configs/mcp-config.yaml (`just init-configs`) and edit;
+# mcp-config.yaml is git-ignored. Any string value may use ${ENV_VAR} or ${ENV_VAR:default}.
+
+app:
+  name: "mcp-postgres"
+  releaseStage: "local"
+  logSettings:
+    format: "text"
+    level: "info"
+    logServiceCalls: "true"
+
+mcp:
+  serverName: "mcp-postgres"
+  serverVersion: "1.0.0"
+  stateless: true
+
+server:
+  port: 8080
+  shutdownTimeout: "90s"
+  cors:
+    # Comma-separated browser origins allowed to call /mcp. Empty disables CORS.
+    allowedOrigins: "https://claude.ai"
+    maxAge: "1h"
+
+database:
+  # libpq URL, keyword/value string, or the Java service's jdbc:postgresql:// URL.
+  url: "postgres://localhost:5432/mcp_postgres_db?sslmode=disable"
+  user: "admin"
+  password: "admin"
+  # Schema list_tables and describe_table inspect.
+  schema: "public"
+  maxConns: 20
+  minConns: 5
+
+query:
+  timeoutSeconds: 50
+  maxRows: 1000
+  logQueries: "true"
+  # Comma-separated table allowlist for list_tables / describe_table, or "*".
+  allowedTables: "*"
+  customInstructionsFile: ""
+
+auth:
+  # API keys and OAuth clients, one entry per user or tool; the key is the client name used in logs
+  # and metrics. clientSecret is the Bearer API key and the OAuth client secret; clientID (the
+  # OAuth client ID) and redirectURI (an allowed redirect prefix) are optional. Generate a secret
+  # with `openssl rand -hex 32`. Replace these examples before exposing the server. Changing
+  # clients needs a restart.
+  clients:
+    example-user:
+      clientID: "example.user@example.com"
+      clientSecret: "replace-with-a-long-random-secret"
+      redirectURI: "https://claude.ai/"
+    example-service:
+      clientSecret: "replace-with-another-long-random-secret"
+  # Optional JWKS endpoint for gateway-issued JWTs; empty disables JWT auth.
+  jwksURI: ""
+  jwksVerifyClaims: "false"
+  # Ordered, comma-separated claim paths (dot notation for nested claims) that identify a JWT client.
+  jwtClientIDClaims: "user.email,user._id"
+
+oauth:
+  # At least 32 bytes, identical on every replica. Empty generates a random per-process secret
+  # (fine for a single local instance; tokens stop working after a restart).
+  secret: ""
+  codeTTL: "5m"
+  tokenTTL: "1h"
+  dynamicClientTTL: "24h"

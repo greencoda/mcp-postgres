@@ -1,0 +1,21 @@
+name: Setup Go and Dependencies
+description: Install Go, then tidy and vendor modules, failing if go.{mod,sum} are stale
+
+inputs:
+  go-version:
+    description: Go version to install
+    required: false
+    default: 1.27.4
+
+runs:
+  using: composite
+  steps:
+    - name: Setup Go
+      uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+      with:
+        go-version: ${{ inputs.go-version }}
+        check-latest: true
+
+    - name: Tidy and vendor
+      shell: bash
+      run: go mod tidy && go mod vendor && git diff-index --quiet HEAD || { >&2 echo "Stale go.{mod,sum} detected. This can be fixed with 'just deps'."; exit 1; }

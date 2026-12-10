@@ -1,0 +1,44 @@
+version: "2"
+run:
+  concurrency: 4
+  modules-download-mode: vendor
+  tests: false
+linters:
+  disable:
+    - dupl
+  exclusions:
+    generated: lax
+    presets:
+      - comments
+      - common-false-positives
+      - legacy
+      - std-error-handling
+    paths:
+      - third_party$
+      - builtin$
+      - examples$
+formatters:
+  enable:
+    - gci
+  settings:
+    gci:
+      sections:
+        - standard
+        - default
+        - alias
+        - prefix(github.com/greencoda/mcp-postgres)
+        - prefix(github.com/greencoda/mcp-postgres/internal/mocks)
+        - prefix(github.com/greencoda/pkg)
+        - blank
+        - dot
+        - localmodule
+      no-inline-comments: true
+      no-prefix-comments: true
+      custom-order: true
+      no-lex-order: true
+  exclusions:
+    generated: lax
+    paths:
+      - third_party$
+      - builtin$
+      - examples$

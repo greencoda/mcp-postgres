@@ -1,0 +1,67 @@
+# Created by https://www.gitignore.io/api/go
+
+
+# Output of the go coverage tool, specifically when used with LiteIDE
+*.out
+
+# Ignore dependencies in ./vendor
+/vendor
+
+# ignore build products
+bin/
+dist/
+
+# config files
+configs/*.yaml
+!configs/*.tpl.yaml
+
+# workspace files
+*.code-workspace
+
+# IDE-related files
+.idea
+.vscode
+
+# AI related files
+.claude
+
+# product from go test -cover / ginkgo -cover
+*.coverprofile
+
+# local.sh
+/local
+/local-old.sh
+/local.sh
+/local-old.sh
+mongo.yml
+
+# staging related
+/staging/
+/staging/*
+
+/outgoingSearchRequests
+/inputURLs
+
+# client_secret.json
+client_secret.json
+
+# certificates
+*.pem
+*.crt
+*.key
+
+# Ignore the generated CSS file
+public/assets/css/*
+public/assets/.hashed
+
+# Keep .gitkeep files
+!.gitkeep
+
+.sass-cache
+
+# General garbage
+*.DS_STORE
+npm-debug.log
+
+# Python stuff
+__pycache__
